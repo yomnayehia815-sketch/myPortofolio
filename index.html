@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      color: #f1f1f1;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(5px);
+      text-align: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+
+    header h1 {
+      color: #ff5c5c;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text {
+      max-width: 800px;
+      font-size: 1.8rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      caret-color: transparent;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 8px;
+      height: 1.2em;
+      background-color: #f1f1f1;
+      margin-left: 5px;
+      border-radius: 2px;
+      animation: blink 1s steps(2, start) infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ccc;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: #ff5c5c;
+      font-size: 1.2rem;
+      border: 1px solid #ff5c5c;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .project-link:hover {
+      background-color: #ff5c5c;
+      color: #fff;
+    }
+
+    .contact {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      line-height: 2;
+    }
+
+    .contact a {
+      color: #ff5c5c;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      border-bottom: 1px solid #ff5c5c;
+    }
+
+    @media (max-width: 600px) {
+      .text {
+        font-size: 1.4rem;
+      }
+      .hint {
+        display: none;
+      }
+      .project-link {
+        font-size: 1rem;
+      }
+      .contact {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+  </header>
+
+  <section class="section" data-text="Hi! I'm a web developer who loves building clean, responsive, and interactive websites that focus on user experience.">
+    <div class="text"></div>
+  </section>
+
+  <section class="section" data-text="About Me: I started coding at a young age and fell in love with front-end development. I enjoy turning ideas into real, working web applications.">
+    <div class="text"></div>
+  </section>
+
+  <section class="section" data-text="My Skills: HTML, CSS, JavaScript, React, and Node.js. I'm constantly learning new technologies to improve my workflow and build better digital experiences.">
+    <div class="text"></div>
+  </section>
+
+ <section class="section" data-text="My Projects: Here are some of the projects I've built. You can click the links below to see them.">
+    <div class="text"></div>
+    <div class="projects">
+      <a href="another app/index.html" class="project-link" target="_blank">The Grannd Egyption Musium</a>
+      <a href="./CRUD project/index.html" class="project-link" target="_blank">Todo app </a>
+      <a href="Weather App/index.html" class="project-link" target="_blank">Weather app</a>
+      <a href="./Codeora project/index.html" class="project-link" target="_blank">Codeora</a>
+      <a href="./Flowers Website/index.html" class="project-link" target="_blank">Flower website</a>
+    </div>
+  </section>
+
+
+  <section class="section" data-text="Contact Me: You can reach me anytime through the following ways.">
+    <div class="text"></div>
+    <div class="contact">
+      <p>Email: <a href="mailto:YOUR_EMAIL_HERE">yomnayehia815@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/yomna-yehia-859750384" target="_blank">linkedin.com/in/yomna-yehia-859750384</a></p>
+      <p>Phone: 01000373267</p>
+    </div>
+  </section>
+
+  <div class="hint">Scroll down to see the typing effect ↓</div>
+
+  <script>
+    const sections = document.querySelectorAll(".section");
+
+    function isInView(el, offset = 100) {
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight - offset && rect.bottom > offset;
+    }
+
+    function typeWriter(element, text, speed = 30) {
+      if (element.dataset.typed === "true") return;
+      element.dataset.typed = "true";
+
+      const caret = document.createElement("span");
+      caret.className = "caret";
+      element.textContent = "";
+      element.appendChild(caret);
+
+      const typed = document.createElement("span");
+      element.insertBefore(typed, caret);
+
+      let i = 0;
+      function typing() {
+        if (i <= text.length) {
+          typed.textContent = text.slice(0, i);
+          i++;
+          setTimeout(typing, speed);
+        } else {
+          setTimeout(() => (caret.style.opacity = "0"), 600);
+        }
+      }
+      typing();
+    }
+
+    function handleScroll() {
+      sections.forEach((section) => {
+        if (isInView(section)) {
+          section.classList.add("visible");
+          const text = section.getAttribute("data-text");
+          const textEl = section.querySelector(".text");
+          typeWriter(textEl, text, 28);
+        }
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("load", handleScroll);
+    window.addEventListener("resize", handleScroll);
+  </script>
+</body>
+</html>
